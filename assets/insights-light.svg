@@ -1,0 +1,94 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="840" height="450" viewBox="0 0 840 450" role="img" aria-labelledby="t d">
+<title id="t">2026 build log</title>
+<desc id="d">4,617 contributions in the last 12 months. In private repositories: 2,592 commits in 2026, 845 pull requests, 19 repositories contributed to. Commits peaked in October (747). Language mix: Go 31%, Python 28%, JavaScript 13%, Rust 9%, TypeScript 6%, Other 12%.</desc>
+<rect x="0.5" y="0.5" width="839" height="449" rx="18" fill="#faf8f4" stroke="#e6e0d6"/>
+<text x="40" y="48" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="13" letter-spacing="2.6" fill="#c9583a">2026 · BUILD LOG</text>
+<text x="38" y="84" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="29" fill="#151514">A year of shipping, in numbers</text>
+<text x="800" y="48" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">snapshot 2026-11-22</text>
+<rect x="40" y="106" width="178" height="100" rx="12" fill="#ffffff" stroke="#e6e0d6"/>
+<rect x="56" y="123" width="3" height="11" rx="1.5" fill="#c9583a"/>
+<text x="66" y="133" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#75716a">LAST 12 MONTHS</text>
+<text x="56" y="170" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" fill="#151514">4,617</text>
+<text x="56" y="192" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3f3c36">contributions</text>
+<rect x="234" y="106" width="178" height="100" rx="12" fill="#ffffff" stroke="#e6e0d6"/>
+<rect x="250" y="123" width="3" height="11" rx="1.5" fill="#c9583a"/>
+<text x="260" y="133" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#75716a">PRIVATE · 2026</text>
+<text x="250" y="170" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" fill="#151514">2,592</text>
+<text x="250" y="192" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3f3c36">commits</text>
+<rect x="428" y="106" width="178" height="100" rx="12" fill="#ffffff" stroke="#e6e0d6"/>
+<rect x="444" y="123" width="3" height="11" rx="1.5" fill="#c9583a"/>
+<text x="454" y="133" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#75716a">PRIVATE REPOS</text>
+<text x="444" y="170" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" fill="#151514">845</text>
+<text x="444" y="192" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3f3c36">pull requests</text>
+<rect x="622" y="106" width="178" height="100" rx="12" fill="#ffffff" stroke="#e6e0d6"/>
+<rect x="638" y="123" width="3" height="11" rx="1.5" fill="#c9583a"/>
+<text x="648" y="133" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" letter-spacing="1.2" fill="#75716a">CONTRIBUTED TO</text>
+<text x="638" y="170" font-family="Newsreader, Georgia, 'Times New Roman', serif" font-size="34" fill="#151514">19</text>
+<text x="638" y="192" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="14" fill="#3f3c36">repositories</text>
+<text x="40" y="240" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#75716a">COMMITS PER MONTH</text>
+<line x1="40" y1="388.5" x2="490" y2="388.5" stroke="#cdc5b8"/>
+<defs><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="#c48a22"/><stop offset="1" stop-color="#c9583a"/></linearGradient></defs>
+<rect x="40" y="386" width="30" height="2" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;2" keyTimes="0;0.364;1" dur="1.10s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;386" keyTimes="0;0.364;1" dur="1.10s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="55.0" y="379" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">3</text>
+<text x="55.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">J</text>
+<rect x="82" y="383" width="30" height="5" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;5" keyTimes="0;0.402;1" dur="1.17s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;383" keyTimes="0;0.402;1" dur="1.17s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="97.0" y="376" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">34</text>
+<text x="97.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">F</text>
+<rect x="124" y="375" width="30" height="13" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;13" keyTimes="0;0.435;1" dur="1.24s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;375" keyTimes="0;0.435;1" dur="1.24s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="139.0" y="368" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">90</text>
+<text x="139.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">M</text>
+<rect x="166" y="374" width="30" height="14" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;14" keyTimes="0;0.466;1" dur="1.31s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;374" keyTimes="0;0.466;1" dur="1.31s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="181.0" y="367" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">100</text>
+<text x="181.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">A</text>
+<rect x="208" y="368" width="30" height="20" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;20" keyTimes="0;0.493;1" dur="1.38s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;368" keyTimes="0;0.493;1" dur="1.38s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="223.0" y="361" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">139</text>
+<text x="223.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">M</text>
+<rect x="250" y="327" width="30" height="61" rx="4" fill="url(#bar)"><animate attributeName="height" values="0;0;61" keyTimes="0;0.517;1" dur="1.45s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;327" keyTimes="0;0.517;1" dur="1.45s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="265.0" y="320" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">422</text>
+<text x="265.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">J</text>
+<rect x="292" y="366" width="30" height="22" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;22" keyTimes="0;0.539;1" dur="1.52s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;366" keyTimes="0;0.539;1" dur="1.52s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="307.0" y="359" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">151</text>
+<text x="307.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">J</text>
+<rect x="334" y="369" width="30" height="19" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;19" keyTimes="0;0.560;1" dur="1.59s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;369" keyTimes="0;0.560;1" dur="1.59s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="349.0" y="362" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">129</text>
+<text x="349.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">A</text>
+<rect x="376" y="320" width="30" height="68" rx="4" fill="url(#bar)"><animate attributeName="height" values="0;0;68" keyTimes="0;0.578;1" dur="1.66s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;320" keyTimes="0;0.578;1" dur="1.66s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="391.0" y="313" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">470</text>
+<text x="391.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">S</text>
+<rect x="418" y="280" width="30" height="108" rx="4" fill="url(#bar)"><animate attributeName="height" values="0;0;108" keyTimes="0;0.595;1" dur="1.73s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;280" keyTimes="0;0.595;1" dur="1.73s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="433.0" y="273" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#151514">747</text>
+<text x="433.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">O</text>
+<rect x="460" y="344" width="30" height="44" rx="4" fill="#c8a566"><animate attributeName="height" values="0;0;44" keyTimes="0;0.611;1" dur="1.80s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/><animate attributeName="y" values="388;388;344" keyTimes="0;0.611;1" dur="1.80s" fill="freeze" calcMode="spline" keySplines="0 0 1 1;0.22 1 0.36 1"/></rect>
+<text x="475.0" y="337" text-anchor="middle" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="11" fill="#75716a">307</text>
+<text x="475.0" y="408" text-anchor="middle" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">N</text>
+<text x="540" y="240" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" letter-spacing="1.6" fill="#75716a">LANGUAGE MIX</text>
+<defs><clipPath id="lbar"><rect x="540" y="258" width="260" height="12" rx="6"/></clipPath></defs>
+<g clip-path="url(#lbar)">
+<rect x="540.00" y="258" width="79.48" height="12" fill="#2f9fb5"/>
+<rect x="619.48" y="258" width="72.92" height="12" fill="#c9583a"/>
+<rect x="692.40" y="258" width="35.00" height="12" fill="#c48a22"/>
+<rect x="727.40" y="258" width="24.69" height="12" fill="#c44b4b"/>
+<rect x="752.09" y="258" width="16.22" height="12" fill="#5874c8"/>
+<rect x="768.32" y="258" width="31.68" height="12" fill="#cdc5b8"/>
+</g>
+<rect x="540" y="287" width="10" height="10" rx="2" fill="#2f9fb5"/>
+<text x="558" y="296" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">Go</text>
+<text x="800" y="296" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">31%</text>
+<rect x="540" y="306" width="10" height="10" rx="2" fill="#c9583a"/>
+<text x="558" y="315" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">Python</text>
+<text x="800" y="315" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">28%</text>
+<rect x="540" y="325" width="10" height="10" rx="2" fill="#c48a22"/>
+<text x="558" y="334" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">JavaScript</text>
+<text x="800" y="334" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">13%</text>
+<rect x="540" y="344" width="10" height="10" rx="2" fill="#c44b4b"/>
+<text x="558" y="353" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">Rust</text>
+<text x="800" y="353" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">9%</text>
+<rect x="540" y="363" width="10" height="10" rx="2" fill="#5874c8"/>
+<text x="558" y="372" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">TypeScript</text>
+<text x="800" y="372" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">6%</text>
+<rect x="540" y="382" width="10" height="10" rx="2" fill="#cdc5b8"/>
+<text x="558" y="391" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="13" fill="#3f3c36">Other (HTML, notebooks, CSS…)</text>
+<text x="800" y="391" text-anchor="end" font-family="'Fira Mono', ui-monospace, SFMono-Regular, Menlo, Consolas, monospace" font-size="12" fill="#75716a">12%</text>
+<line x1="40" y1="410" x2="800" y2="410" stroke="#e6e0d6"/>
+<text x="40" y="433" font-family="'Hanken Grotesk', -apple-system, 'Segoe UI', Helvetica, Arial, sans-serif" font-size="12" fill="#75716a">Most of my work lives in private repositories, so it is shown as an anonymised aggregate. Full breakdown: <tspan fill="#c9583a">propovednik007.github.io/arterra/insights</tspan></text>
+</svg>

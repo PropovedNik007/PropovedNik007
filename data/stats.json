@@ -1,0 +1,33 @@
+{
+  "source": "Anonymised aggregate of work in private repositories, as published at https://propovednik007.github.io/arterra/insights",
+  "snapshot": "2026-11-22",
+  "contributions_last_year": 4617,
+  "contributions_read_on": "2026-12-02",
+  "repos": 19,
+  "commits": 2592,
+  "pull_requests": 845,
+  "commits_by_month": {
+    "2026-01": 3,
+    "2026-02": 34,
+    "2026-03": 90,
+    "2026-04": 100,
+    "2026-05": 139,
+    "2026-06": 422,
+    "2026-07": 151,
+    "2026-08": 129,
+    "2026-09": 470,
+    "2026-10": 747,
+    "2026-11": 307
+  },
+  "language_bytes": {
+    "Go": 28845753,
+    "Python": 26466247,
+    "JavaScript": 12702561,
+    "Rust": 8962255,
+    "HTML": 7010300,
+    "TypeScript": 5888672,
+    "Jupyter Notebook": 2941418,
+    "CSS": 651482,
+    "Other": 896646
+  }
+}
