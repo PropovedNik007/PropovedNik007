@@ -1,4 +1,4 @@
-<a href="https://propovednik007.github.io/arterra/">
+<a href="https://sogo.am/">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/header-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/header-light.svg">
@@ -12,14 +12,14 @@
     <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/My_CV-PDF-c9583a?style=for-the-badge&labelColor=efe9df&logo=readdotcv&logoColor=c9583a">
     <img src="https://img.shields.io/badge/My_CV-PDF-e17b5a?style=for-the-badge&labelColor=151514&logo=readdotcv&logoColor=e17b5a" alt="My CV">
   </picture></a>
-  <a href="https://propovednik007.github.io/arterra/"><picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/My_Portfolio_Website-arterra-e17b5a?style=for-the-badge&labelColor=151514&logo=githubpages&logoColor=e17b5a">
-    <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/My_Portfolio_Website-arterra-c9583a?style=for-the-badge&labelColor=efe9df&logo=githubpages&logoColor=c9583a">
-    <img src="https://img.shields.io/badge/My_Portfolio_Website-arterra-e17b5a?style=for-the-badge&labelColor=151514&logo=githubpages&logoColor=e17b5a" alt="My Portfolio Website">
+  <a href="https://sogo.am/"><picture>
+    <source media="(prefers-color-scheme: dark)" srcset="https://img.shields.io/badge/My_Portfolio_Website-sogo.am-e17b5a?style=for-the-badge&labelColor=151514&logo=githubpages&logoColor=e17b5a">
+    <source media="(prefers-color-scheme: light)" srcset="https://img.shields.io/badge/My_Portfolio_Website-sogo.am-c9583a?style=for-the-badge&labelColor=efe9df&logo=githubpages&logoColor=c9583a">
+    <img src="https://img.shields.io/badge/My_Portfolio_Website-sogo.am-e17b5a?style=for-the-badge&labelColor=151514&logo=githubpages&logoColor=e17b5a" alt="My Portfolio Website">
   </picture></a>
 </p>
 
-<a href="https://propovednik007.github.io/arterra/insights">
+<a href="https://sogo.am/insights">
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/insights-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/insights-light.svg">
