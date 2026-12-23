@@ -23,7 +23,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/insights-dark.svg">
     <source media="(prefers-color-scheme: light)" srcset="assets/insights-light.svg">
-    <img src="assets/insights-dark.svg" width="100%" alt="2026 build log: 4,617 contributions in the last 12 months; in private repositories, 2,592 commits in 2026 (peaking at 747 in October), 845 pull requests and 19 repositories contributed to. Language mix: Go 31%, Python 28%, JavaScript 13%, Rust 9%, TypeScript 6%, other 12%.">
+    <img src="assets/insights-dark.svg" width="100%" alt="2026 build log: 7,140 contributions in the last 12 months; in private repositories, 4,610 commits in 2026 (peaking at 1,736 in December), 1,188 pull requests and 23 repositories contributed to. Language mix: Go 27%, Python 27%, JavaScript 16%, Rust 14%, TypeScript 8%, other 8%.">
   </picture>
 </a>
 

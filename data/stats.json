@@ -1,11 +1,11 @@
 {
-  "source": "Anonymised aggregate of work in private repositories, as published at https://propovednik007.github.io/arterra/insights",
-  "snapshot": "2026-11-22",
-  "contributions_last_year": 4617,
-  "contributions_read_on": "2026-12-02",
-  "repos": 19,
-  "commits": 2592,
-  "pull_requests": 845,
+  "source": "Anonymised aggregate of work in private repositories, as published at https://sogo.am/insights",
+  "snapshot": "2026-12-23",
+  "contributions_last_year": 7140,
+  "contributions_read_on": "2026-12-24",
+  "repos": 23,
+  "commits": 4610,
+  "pull_requests": 1188,
   "commits_by_month": {
     "2026-01": 3,
     "2026-02": 34,
@@ -17,17 +17,18 @@
     "2026-08": 129,
     "2026-09": 470,
     "2026-10": 747,
-    "2026-11": 307
+    "2026-11": 589,
+    "2026-12": 1736
   },
   "language_bytes": {
-    "Go": 28845753,
-    "Python": 26466247,
-    "JavaScript": 12702561,
-    "Rust": 8962255,
-    "HTML": 7010300,
-    "TypeScript": 5888672,
-    "Jupyter Notebook": 2941418,
-    "CSS": 651482,
-    "Other": 896646
+    "Go": 33686608,
+    "Python": 33256558,
+    "JavaScript": 20048342,
+    "Rust": 17652345,
+    "TypeScript": 10646959,
+    "HTML": 7878984,
+    "CSS": 937763,
+    "Shell": 743144,
+    "Other": 447330
   }
 }

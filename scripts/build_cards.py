@@ -10,6 +10,7 @@ are an anonymised aggregate (no organisation or repository names), the same
 numbers the portfolio site publishes on /insights.
 """
 
+import calendar
 import json
 import math
 from pathlib import Path
@@ -191,10 +192,10 @@ def insights():
 
     # Commits per month.
     months = sorted(s["commits_by_month"].items())
-    peak = max(v for _, v in months)
+    peak_month, peak = max(months, key=lambda kv: kv[1])
     cx0, cy_top, cy_base = 40, 262, 388
     plot_h = cy_base - cy_top - 18
-    bw, bgap = 30, 12
+    bw, bgap = 28, 11  # twelve bars must clear the language column
     add(f'<text x="{cx0}" y="240" font-family="{MONO}" font-size="12" letter-spacing="1.6" fill="{MUTED}">COMMITS PER MONTH</text>')
     add(f'<line x1="{cx0}" y1="{cy_base + 0.5}" x2="{cx0 + len(months) * (bw + bgap) - bgap}" y2="{cy_base + 0.5}" stroke="{BORDER_STRONG}"/>')
     add(f'<defs><linearGradient id="bar" x1="0" y1="1" x2="0" y2="0"><stop offset="0" stop-color="{GOLD}"/><stop offset="1" stop-color="{CORAL}"/></linearGradient></defs>')
@@ -237,7 +238,7 @@ def insights():
     for i, (name, v) in enumerate(mix):
         y = 296 + i * 19
         pct = round(100 * v / total)
-        label = "Other (HTML, notebooks, CSS…)" if name == "Other" else name
+        label = "Other (HTML, CSS, Shell…)" if name == "Other" else name
         add(f'<rect x="{lx}" y="{y - 9}" width="10" height="10" rx="2" fill="{colors.get(name, BORDER_STRONG)}"/>')
         add(f'<text x="{lx + 18}" y="{y}" font-family="{SANS}" font-size="13" fill="{TEXT}">{esc(label)}</text>')
         add(f'<text x="{lx + lw}" y="{y}" text-anchor="end" font-family="{MONO}" font-size="12" fill="{MUTED}">{pct}%</text>')
@@ -246,13 +247,13 @@ def insights():
     add(
         f'<text x="40" y="{h - 17}" font-family="{SANS}" font-size="12" fill="{MUTED}">'
         f"Most of my work lives in private repositories, so it is shown as an anonymised aggregate. "
-        f'Full breakdown: <tspan fill="{CORAL}">propovednik007.github.io/arterra/insights</tspan></text>'
+        f'Full breakdown: <tspan fill="{CORAL}">sogo.am/insights</tspan></text>'
     )
 
     desc = (
         f"{fmt(s['contributions_last_year'])} contributions in the last 12 months. In private "
         f"repositories: {fmt(s['commits'])} commits in 2026, {fmt(s['pull_requests'])} pull requests, "
-        f"{s['repos']} repositories contributed to. Commits peaked in October ({peak}). "
+        f"{s['repos']} repositories contributed to. Commits peaked in {calendar.month_name[int(peak_month[5:7])]} ({fmt(peak)}). "
         "Language mix: " + ", ".join(f"{n} {round(100 * v / total)}%" for n, v in mix) + "."
     )
     return (
