@@ -5,19 +5,23 @@
 
 Writes a dark and a light version of each card (assets/header-dark.svg,
 assets/header-light.svg, assets/insights-dark.svg, assets/insights-light.svg);
-the README picks one per GitHub theme. No dependencies. The stats
+the README picks one per GitHub theme. No dependencies. The header's drawing
+lives in scripts/header-art-*.svg and its text outlines in
+scripts/header-type.json (see scripts/header_type.py). The stats
 are an anonymised aggregate (no organisation or repository names), the same
 numbers the portfolio site publishes on /insights.
 """
 
 import calendar
 import json
-import math
+import sys
 from pathlib import Path
 
 ROOT = Path(__file__).resolve().parent.parent
 STATS = json.loads((ROOT / "data" / "stats.json").read_text())
 OUT = ROOT / "assets"
+HEADER_ART = ROOT / "scripts"
+HEADER_TYPE = ROOT / "scripts" / "header-type.json"
 
 # Palettes. Dark is the portfolio site's (src/lib/design/tokens.css); light is
 # the same hues on warm paper, with accents darkened for contrast on white.
@@ -26,11 +30,13 @@ THEMES = {
         BG="#151514", RAISED="#1d1d1b", BORDER="#31312d", BORDER_STRONG="#48463f",
         TEXT="#cbc7bd", MUTED="#8f8c84", HEADING="#fbf8f2",
         CORAL="#e17b5a", GOLD="#dda544", ION="#7fd3e3", RED="#d76060", PERIWINKLE="#8fa8e8",
+        EYEBROW="#e17b5a",
     ),
     "light": dict(
         BG="#faf8f4", RAISED="#ffffff", BORDER="#e6e0d6", BORDER_STRONG="#cdc5b8",
         TEXT="#3f3c36", MUTED="#75716a", HEADING="#151514",
         CORAL="#c9583a", GOLD="#c48a22", ION="#2f9fb5", RED="#c44b4b", PERIWINKLE="#5874c8",
+        EYEBROW="#b04a2e",  # CORAL is under 4.5:1 on BG at the eyebrow's size
     ),
 }
 globals().update(THEMES["dark"])  # card functions read the active palette
@@ -52,111 +58,54 @@ def lerp_hex(a, b, t):
     return "#" + "".join(f"{round(x + (y - x) * t):02x}" for x, y in zip(a, b))
 
 
-def ellipse_len(rx, ry):
-    h = ((rx - ry) / (rx + ry)) ** 2
-    return math.pi * (rx + ry) * (1 + 3 * h / (10 + math.sqrt(4 - 3 * h)))
-
-
 def fmt(n):
     return f"{n:,}"
 
 
 # --------------------------------------------------------------------------
-# Header: name and headline beside a part being "printed" layer by layer.
-# Base attributes hold the finished frame, for renderers that skip animation.
+# Header: name and headline beside Mount Ararat, painted on its left side and
+# meshed on its right. The drawing is still on purpose: inside an <img> an SVG
+# animation keeps running for visitors who ask for reduced motion.
 # --------------------------------------------------------------------------
-def header():
+# text, weight, size, x (None: carry on after the line above), baseline,
+# tracking in em, palette key. After a change run scripts/header_type.py.
+HEADER_COPY = [
+    ["AI ENGINEER · VIENNA, AUSTRIA", 600, 12.5, 44, 66, 0.13, "EYEBROW"],
+    ["Artur Sogomonyan", 600, 50, 42, 124, -0.012, "HEADING"],
+    ["Machine learning, computer vision & LLM systems,", 400, 17, 44, 164, 0, "TEXT"],
+    ["now turning 3D models into robot toolpaths at ", 400, 17, 44, 188, 0, "TEXT"],
+    ["Flexam", 500, 17, None, 188, 0, "HEADING"],
+    [".", 400, 17, None, 188, 0, "TEXT"],
+]
+
+
+def header(theme):
     w, h = 840, 240
-    cx = 686
-    layers = 11
-    step = 13
-    base_y = 196
-    cycle = 9  # seconds
-    start, per = 0.03, 0.045  # fractions of the cycle
-    hold_end, fade_end = 0.86, 0.95
-
-    rings = []
-    for i in range(layers):
-        t = i / (layers - 1)
-        rx = 56 + 30 * math.sin(math.pi * (0.18 + 0.78 * t))
-        ry = rx * 0.25
-        cy = base_y - i * step
-        rings.append((rx, ry, cy, lerp_hex(GOLD, CORAL, t)))
-
-    # Nozzle path: every layer as one closed sub-path, starting where an
-    # <ellipse> starts its stroke (cx + rx, cy) and running the same way.
-    d, lengths = [], []
-    for rx, ry, cy, _ in rings:
-        x0, x1 = cx + rx, cx - rx
-        d.append(
-            f"M{x0:.2f},{cy:.2f} A{rx:.2f},{ry:.2f} 0 1 1 {x1:.2f},{cy:.2f} "
-            f"A{rx:.2f},{ry:.2f} 0 1 1 {x0:.2f},{cy:.2f}"
-        )
-        lengths.append(ellipse_len(rx, ry))
-    total = sum(lengths)
-
-    key_times, key_points = [0.0], [0.0]
-    acc = 0.0
-    for i, length in enumerate(lengths):
-        s = start + i * per
-        key_times += [s]
-        key_points += [acc / total]
-        acc += length
-        key_times += [s + per * 0.999]
-        key_points += [acc / total]
-    key_times += [1.0]
-    key_points += [1.0]
-    # Drop duplicate times (the first layer starts after 0).
-    kt = ";".join(f"{x:.4f}" for x in key_times)
-    kp = ";".join(f"{x:.4f}" for x in key_points)
-
-    ring_svg = []
-    for i, (rx, ry, cy, color) in enumerate(rings):
-        s = start + i * per
-        e = s + per
-        ring_svg.append(
-            f'<ellipse cx="{cx}" cy="{cy}" rx="{rx:.2f}" ry="{ry:.2f}" fill="none" '
-            f'stroke="{color}" stroke-width="2.4" pathLength="1" stroke-dasharray="1" '
-            f'stroke-dashoffset="0" stroke-linecap="round">'
-            f'<animate attributeName="stroke-dashoffset" values="1;1;0;0" '
-            f'keyTimes="0;{s:.4f};{e:.4f};1" dur="{cycle}s" repeatCount="indefinite"/>'
-            f"</ellipse>"
-        )
-
-    fade = (
-        f'<animate attributeName="opacity" values="1;1;0;0" '
-        f'keyTimes="0;{hold_end};{fade_end};1" dur="{cycle}s" repeatCount="indefinite"/>'
+    outlines = json.loads(HEADER_TYPE.read_text())
+    if outlines["copy"] != HEADER_COPY:
+        sys.exit("HEADER_COPY changed: run scripts/header_type.py first")
+    glyphs = "\n".join(f'<path id="{key}" d="{d}"/>' for key, d in outlines["glyphs"].items())
+    text = "\n".join(
+        f'<g fill="{globals()[line["color"]]}" transform="translate({line["x"]} {line["y"]})scale({line["scale"]})">'
+        + "".join(f'<use href="#{key}" x="{x}"/>' for key, x in line["glyphs"])
+        + "</g>"
+        for line in outlines["lines"]
     )
-
-    plate_y = base_y + 16
+    # A complete SVG of the card's size; only its outer tag is dropped here.
+    art = (HEADER_ART / f"header-art-{theme}.svg").read_text()
+    art = art[art.index(">") + 1 : art.rindex("</svg>")].strip()
     return f"""<svg xmlns="http://www.w3.org/2000/svg" width="{w}" height="{h}" viewBox="0 0 {w} {h}" role="img" aria-labelledby="t d">
 <title id="t">Artur Sogomonyan, AI Engineer</title>
-<desc id="d">AI Engineer in Vienna, Austria: machine learning, computer vision and LLM systems, currently turning 3D models into robot toolpaths at Flexam. An animation prints a part layer by layer.</desc>
+<desc id="d">AI Engineer in Vienna, Austria: machine learning, computer vision and LLM systems, currently turning 3D models into robot toolpaths at Flexam. Mount Ararat, painted on its left side and turned into a triangle mesh on its right.</desc>
 <defs>
-  <pattern id="grid" width="16" height="16" patternUnits="userSpaceOnUse"><circle cx="1" cy="1" r="1" fill="{BORDER}"/></pattern>
-  <linearGradient id="fadeL" x1="0" x2="1"><stop offset="0" stop-color="{BG}"/><stop offset="1" stop-color="{BG}" stop-opacity="0"/></linearGradient>
-  <radialGradient id="glow"><stop offset="0" stop-color="{CORAL}" stop-opacity="0.9"/><stop offset="1" stop-color="{CORAL}" stop-opacity="0"/></radialGradient>
+<clipPath id="card"><rect x="1" y="1" width="{w - 2}" height="{h - 2}" rx="17.5"/></clipPath>
+{glyphs}
 </defs>
 <rect x="0.5" y="0.5" width="{w - 1}" height="{h - 1}" rx="18" fill="{BG}" stroke="{BORDER}"/>
-<rect x="520" y="1" width="{w - 521}" height="{h - 2}" fill="url(#grid)"/>
-<rect x="520" y="1" width="120" height="{h - 2}" fill="url(#fadeL)"/>
-
-<text x="44" y="66" font-family="{MONO}" font-size="13" letter-spacing="2.6" fill="{CORAL}">AI ENGINEER · VIENNA, AUSTRIA</text>
-<text x="42" y="124" font-family="{SERIF}" font-size="50" fill="{HEADING}">Artur Sogomonyan</text>
-<text x="44" y="164" font-family="{SANS}" font-size="17" fill="{TEXT}">Machine learning, computer vision &amp; LLM systems,</text>
-<text x="44" y="188" font-family="{SANS}" font-size="17" fill="{TEXT}">now turning 3D models into robot toolpaths at <tspan fill="{HEADING}">Flexam</tspan>.</text>
-
-<ellipse cx="{cx}" cy="{plate_y}" rx="112" ry="25" fill="none" stroke="{BORDER_STRONG}" stroke-dasharray="3 5"/>
-<g>
-{fade}
-{chr(10).join(ring_svg)}
-<g>
-  <circle r="9" fill="url(#glow)"/>
-  <path d="M-5,-20 L5,-20 L2,-5 L-2,-5 Z" fill="{BORDER_STRONG}"/>
-  <circle r="2.6" fill="{HEADING}"/>
-  <animateMotion dur="{cycle}s" repeatCount="indefinite" calcMode="linear" keyTimes="{kt}" keyPoints="{kp}" path="{' '.join(d)}"/>
+<g clip-path="url(#card)">
+{art}
 </g>
-</g>
+{text}
 </svg>
 """
 
@@ -268,6 +217,6 @@ if __name__ == "__main__":
     OUT.mkdir(exist_ok=True)
     for theme, palette in THEMES.items():
         globals().update(palette)
-        (OUT / f"header-{theme}.svg").write_text(header())
+        (OUT / f"header-{theme}.svg").write_text(header(theme))
         (OUT / f"insights-{theme}.svg").write_text(insights())
         print("wrote", f"assets/header-{theme}.svg", f"assets/insights-{theme}.svg")
